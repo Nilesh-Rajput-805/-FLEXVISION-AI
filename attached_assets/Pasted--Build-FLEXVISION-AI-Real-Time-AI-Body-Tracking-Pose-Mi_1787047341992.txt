@@ -1,0 +1,1407 @@
+# Build FLEXVISION AI — Real-Time AI Body Tracking & Pose Mirror
+
+Build a production-quality, futuristic web application called **FLEXVISION AI**.
+
+## CORE CONCEPT
+
+FLEXVISION AI is a browser-based computer-vision fitness experience where the user's webcam tracks their body in real time.
+
+The user stands in front of their camera.
+
+The application detects their body pose using **MediaPipe Pose Landmarker**, draws a live skeleton over their body, analyzes joint positions and angles, detects fitness/bodybuilding poses, and compares the user's pose against a target pose.
+
+The central experience is:
+
+**MOVE → FLEX → MATCH → SCORE**
+
+The application should feel like a futuristic AI fitness laboratory rather than a normal fitness dashboard.
+
+---
+
+# IMPORTANT TECHNOLOGY REQUIREMENTS
+
+Use:
+
+* React
+* Vite
+* JavaScript ONLY
+* Tailwind CSS
+* MediaPipe Tasks Vision
+* MediaPipe Pose Landmarker
+* MediaPipe Hand Landmarker where required
+* HTML5 Web Camera APIs
+* Canvas API
+* Framer Motion
+* Lucide React
+* Browser localStorage for V1 settings/statistics
+
+DO NOT use TypeScript.
+
+DO NOT create a Node/Express backend.
+
+DO NOT upload webcam video to a server.
+
+The webcam processing should happen locally in the browser.
+
+The application should work entirely client-side for the core computer-vision functionality.
+
+If a backend is not required, do not create one.
+
+---
+
+# BRANDING
+
+Application name:
+
+**FLEXVISION AI**
+
+Main tagline:
+
+**YOUR BODY. YOUR CONTROLLER.**
+
+Alternative hero tagline:
+
+**MOVE. FLEX. CONTROL.**
+
+Supporting text:
+
+**Real-time computer vision that turns your body into an interactive interface.**
+
+Use a premium futuristic visual identity.
+
+---
+
+# DESIGN DIRECTION
+
+Create a dark cinematic interface inspired by:
+
+* futuristic AI laboratories
+* sci-fi HUD interfaces
+* premium fitness technology
+* computer vision dashboards
+* Apple-level minimalism
+* modern Awwwards websites
+
+Do NOT make it look like a generic admin dashboard.
+
+Use:
+
+* Deep black background
+* Dark charcoal panels
+* Subtle blue/purple gradients
+* Glassmorphism
+* Thin borders
+* Soft glow
+* Large typography
+* Minimal neon accents
+* Smooth animations
+* Particle effects used sparingly
+
+Avoid excessive glowing elements.
+
+The camera experience must remain easy to read.
+
+---
+
+# APPLICATION STRUCTURE
+
+Create these main sections:
+
+1. Landing Page
+2. Camera Studio
+3. Flex Mode
+4. AI Pose Mirror
+5. Train Mode
+6. Game Mode
+7. Gesture Control
+8. About / Technology
+
+The first working version should prioritize:
+
+**Camera Studio + Flex Mode + AI Pose Mirror**
+
+Other modes can be implemented after the core system is stable.
+
+---
+
+# LANDING PAGE
+
+Create a cinematic landing page.
+
+Navigation:
+
+FLEXVISION AI
+
+Links:
+
+* Home
+* Studio
+* Flex Mode
+* Pose Mirror
+* Train
+* Game
+
+Right side:
+
+**ENTER STUDIO**
+
+Hero:
+
+Large headline:
+
+# YOUR BODY.
+
+# YOUR CONTROLLER.
+
+Supporting text:
+
+**Real-time computer vision for movement, fitness and interactive experiences.**
+
+Primary button:
+
+**ENTER THE CAMERA**
+
+Secondary button:
+
+**SEE HOW IT WORKS**
+
+Hero visual:
+
+Create a futuristic human body silhouette made from tracking points and lines.
+
+Animate the points subtly.
+
+When the mouse moves, add subtle parallax.
+
+---
+
+# CAMERA PERMISSION FLOW
+
+When the user enters the Studio:
+
+First show a clean permission screen.
+
+Title:
+
+**CAMERA ACCESS REQUIRED**
+
+Text:
+
+**FLEXVISION AI processes your camera locally in your browser. Your video is not uploaded.**
+
+Button:
+
+**ENABLE CAMERA**
+
+When clicked:
+
+Request webcam permission using:
+
+`navigator.mediaDevices.getUserMedia()`
+
+Use:
+
+* video: true
+* audio: false
+
+Handle permission denial gracefully.
+
+If camera permission is denied, show:
+
+**CAMERA ACCESS BLOCKED**
+
+and instructions for enabling the camera in browser settings.
+
+Do not crash.
+
+---
+
+# CAMERA STUDIO
+
+Create the main camera interface.
+
+Layout:
+
+LEFT / CENTER:
+
+Large webcam preview.
+
+RIGHT:
+
+Real-time analysis panel.
+
+The video should be displayed with:
+
+* object-fit: cover
+* responsive aspect ratio
+* rounded futuristic container
+* subtle border
+* scanning animation
+
+Mirror the webcam horizontally so the user sees themselves naturally.
+
+---
+
+# BODY TRACKING
+
+Use **MediaPipe Pose Landmarker**.
+
+Load the appropriate MediaPipe model using a reliable browser-compatible method.
+
+Configure it for:
+
+* VIDEO mode
+* Multiple poses if useful
+* Running mode optimized for real-time webcam processing
+
+Track body landmarks including:
+
+* Nose
+* Left shoulder
+* Right shoulder
+* Left elbow
+* Right elbow
+* Left wrist
+* Right wrist
+* Left hip
+* Right hip
+* Left knee
+* Right knee
+* Left ankle
+* Right ankle
+
+Draw the pose skeleton on a Canvas overlay positioned exactly over the webcam.
+
+Each detected landmark should be visualized with a small futuristic point.
+
+Connect appropriate landmarks using lines.
+
+---
+
+# PERFORMANCE
+
+The webcam experience must remain smooth.
+
+Use:
+
+* requestAnimationFrame
+* efficient MediaPipe processing
+* avoid unnecessary React state updates every frame
+* use refs for rapidly changing camera/tracking values
+* only update UI statistics when necessary
+
+Display:
+
+**FPS**
+
+in the analysis panel.
+
+Aim for smooth real-time tracking.
+
+Do not re-render the entire React component every camera frame.
+
+---
+
+# BODY TRACKING HUD
+
+Overlay a futuristic HUD around the camera.
+
+Show:
+
+**BODY TRACKING**
+
+ACTIVE
+
+**LANDMARKS**
+
+33
+
+**FPS**
+
+60
+
+**CONFIDENCE**
+
+94%
+
+These values should be based on actual tracking data where possible.
+
+Do not use fake values once tracking is active.
+
+---
+
+# POSE ANALYSIS ENGINE
+
+Create reusable JavaScript utility functions.
+
+Create functions such as:
+
+`calculateAngle(a, b, c)`
+
+`calculateDistance(a, b)`
+
+`calculateMidpoint(a, b)`
+
+`calculateSymmetry()`
+
+`calculatePoseSimilarity()`
+
+`detectPose()`
+
+These functions should work from MediaPipe landmark coordinates.
+
+---
+
+# FLEX MODE
+
+Create a dedicated Flex Mode.
+
+Title:
+
+**FLEX MODE**
+
+Subtitle:
+
+**Show the camera what you've got.**
+
+When activated, the system continuously analyzes the user's upper body.
+
+Detect these initial poses:
+
+1. Left Bicep Flex
+2. Right Bicep Flex
+3. Double Bicep
+4. Front Relaxed
+
+Do NOT claim perfect bodybuilding pose recognition.
+
+This is a computer-vision prototype based on pose geometry.
+
+Use multiple landmark conditions rather than a single angle.
+
+For example, evaluate:
+
+* shoulder position
+* elbow angle
+* wrist position
+* elbow height
+* arm symmetry
+* torso orientation
+
+Use a confidence/similarity score.
+
+---
+
+# DOUBLE BICEP DETECTION
+
+Implement a heuristic detection system.
+
+Evaluate:
+
+* Both elbows bent
+* Both wrists near shoulder/head region
+* Elbows raised
+* Left/right arm symmetry
+* Upper arms positioned outward
+* Body facing camera
+
+Calculate a score from 0–100.
+
+Example:
+
+`Double Bicep Score: 91`
+
+Only declare the pose detected when the score exceeds a configurable threshold.
+
+For example:
+
+`threshold = 80`
+
+Make this threshold easy to modify.
+
+When detected:
+
+Show:
+
+# DOUBLE BICEP DETECTED
+
+Then trigger:
+
+* Screen glow
+* Small particle burst
+* Score animation
+* Framer Motion transition
+
+Do not trigger the animation every frame.
+
+Use a cooldown/debouncing mechanism.
+
+---
+
+# FLEX SCORE
+
+Display:
+
+## FLEX SCORE
+
+`92 / 100`
+
+Break down:
+
+Arm Position: 94%
+
+Symmetry: 91%
+
+Elbow Position: 90%
+
+Pose Stability: 93%
+
+Calculate these values from the actual landmarks.
+
+Do not use hardcoded scores.
+
+---
+
+# POSE STABILITY
+
+Measure whether the user maintains the pose.
+
+If the detected pose remains stable for 1 second:
+
+Show:
+
+**POSE LOCKED**
+
+Then:
+
+**+100 XP**
+
+Use a smooth stability meter.
+
+---
+
+# AI POSE MIRROR
+
+This is the signature feature of FLEXVISION AI.
+
+Create a mode called:
+
+# AI POSE MIRROR
+
+Description:
+
+**Match the target. Beat your score.**
+
+The user selects a target pose.
+
+Available target poses:
+
+* Front Double Bicep
+* Left Bicep
+* Right Bicep
+* Front Relaxed
+
+When a pose is selected:
+
+Display a semi-transparent ghost skeleton representing the target pose.
+
+The real webcam skeleton appears over the camera.
+
+The user attempts to match the ghost.
+
+---
+
+# TARGET POSE SYSTEM
+
+Create normalized target landmark configurations.
+
+Do not use raw pixel coordinates.
+
+Normalize the target pose around:
+
+* hip center
+* shoulder width
+* torso size
+
+This allows the target skeleton to scale according to the user's body position.
+
+Show:
+
+### TARGET
+
+Ghost skeleton
+
+### YOU
+
+Live skeleton
+
+---
+
+# POSE SIMILARITY
+
+Calculate similarity between:
+
+Target pose landmarks
+
+and
+
+User pose landmarks.
+
+Compare important joints.
+
+Example weighting:
+
+Shoulders: 15%
+
+Elbows: 20%
+
+Wrists: 20%
+
+Hips: 10%
+
+Knees: 10%
+
+Torso: 15%
+
+Overall body orientation: 10%
+
+Calculate:
+
+**POSE MATCH: 0–100%**
+
+Example:
+
+`87%`
+
+Use smoothing so the score does not jump wildly every frame.
+
+Use a rolling average or exponential smoothing.
+
+---
+
+# POSE MIRROR UI
+
+Right panel:
+
+TARGET POSE
+
+FRONT DOUBLE BICEP
+
+POSE MATCH
+
+`87%`
+
+Progress bar:
+
+█████████████████░░░
+
+Then:
+
+**Keep going...**
+
+When the user reaches:
+
+`90%+`
+
+show:
+
+# PERFECT MATCH 🔥
+
+Trigger a premium animation.
+
+When the score falls below 90%, return smoothly to normal feedback.
+
+Do not constantly flash animations.
+
+---
+
+# POSE FEEDBACK
+
+Give useful feedback based on landmark differences.
+
+Examples:
+
+If left elbow is too low:
+
+**Raise your left elbow slightly.**
+
+If right wrist is too far:
+
+**Bring your right hand closer.**
+
+If shoulders are uneven:
+
+**Level your shoulders.**
+
+If pose is close:
+
+**Almost there...**
+
+If matched:
+
+**Perfect pose. Hold it.**
+
+This feedback should be generated from actual pose comparison calculations.
+
+---
+
+# POSE HOLD CHALLENGE
+
+Once the user reaches 90% similarity:
+
+Start:
+
+**HOLD FOR 3 SECONDS**
+
+Countdown:
+
+3
+
+2
+
+1
+
+Then:
+
+# POSE LOCKED 🔥
+
+Award:
+
+**+250 XP**
+
+Store XP in localStorage.
+
+---
+
+# TRAIN MODE
+
+After the core pose system works, create Train Mode.
+
+Initial exercises:
+
+1. Squats
+2. Bicep Curls
+3. Push-ups
+
+Start with squats first.
+
+---
+
+# SQUAT DETECTION
+
+Track:
+
+Hip
+
+Knee
+
+Ankle
+
+Calculate knee angle.
+
+Detect:
+
+Standing
+
+↓
+
+Squat
+
+↓
+
+Standing
+
+Count one repetition when a complete movement occurs.
+
+Show:
+
+**REPS**
+
+`12`
+
+**FORM**
+
+`GOOD`
+
+**DEPTH**
+
+`87%`
+
+Give simple feedback.
+
+Example:
+
+**Go slightly lower.**
+
+Avoid claiming medical or professional fitness advice.
+
+---
+
+# BICEP CURL DETECTION
+
+Track:
+
+Shoulder
+
+Elbow
+
+Wrist
+
+Calculate elbow angle.
+
+Detect:
+
+Arm extended
+
+↓
+
+Arm curled
+
+↓
+
+Arm extended
+
+Count one repetition.
+
+Display:
+
+**REPS: 10**
+
+**ROM: 91%**
+
+**CONTROL: 88%**
+
+---
+
+# GAME MODE
+
+Create an interactive fitness challenge system.
+
+Example:
+
+## CHALLENGE 01
+
+**DOUBLE BICEP**
+
+Perform the pose before the timer reaches zero.
+
+Timer:
+
+10 seconds
+
+When successful:
+
+**+100 XP**
+
+Then automatically load another challenge.
+
+Challenges:
+
+* Left Bicep
+* Right Bicep
+* Double Bicep
+* Squat
+* Hands Up
+* T-Pose
+
+Create a score system.
+
+Store high score locally.
+
+---
+
+# GESTURE CONTROL
+
+Use MediaPipe Hand Landmarker.
+
+Detect:
+
+* Open palm
+* Fist
+* Thumbs up
+* Pointing left
+* Pointing right
+
+Map gestures to interface actions.
+
+Examples:
+
+Open palm:
+
+**Pause / activate interaction**
+
+Thumbs up:
+
+**Confirm**
+
+Point left:
+
+**Previous**
+
+Point right:
+
+**Next**
+
+Fist:
+
+**Pause**
+
+Add a toggle:
+
+**GESTURE CONTROL: OFF / ON**
+
+Do not accidentally trigger gestures repeatedly.
+
+Use debounce/cooldown logic.
+
+---
+
+# ANALYSIS PANEL
+
+Create a professional real-time panel.
+
+Sections:
+
+### TRACKING
+
+Body: DETECTED
+
+Hands: DETECTED
+
+Camera: ACTIVE
+
+### POSE
+
+Current:
+
+DOUBLE BICEP
+
+Confidence:
+
+92%
+
+### METRICS
+
+Symmetry:
+
+91%
+
+Stability:
+
+88%
+
+Pose Match:
+
+94%
+
+### SESSION
+
+XP:
+
+1250
+
+Best Pose:
+
+96%
+
+---
+
+# SESSION SUMMARY
+
+After leaving a session show:
+
+## SESSION COMPLETE
+
+Duration:
+
+08:42
+
+Poses detected:
+
+12
+
+Best pose:
+
+Double Bicep
+
+Best score:
+
+96%
+
+XP earned:
+
++850
+
+Button:
+
+**TRY AGAIN**
+
+Button:
+
+**BACK TO STUDIO**
+
+---
+
+# LOCAL STORAGE
+
+For V1, use localStorage.
+
+Store:
+
+* XP
+* High score
+* Session count
+* Best pose score
+* Preferences
+* Selected mode
+
+Create a small statistics dashboard.
+
+---
+
+# ABOUT / TECHNOLOGY PAGE
+
+Create a page explaining how the application works.
+
+Sections:
+
+### COMPUTER VISION
+
+MediaPipe tracks body landmarks in real time.
+
+### POSE GEOMETRY
+
+Joint angles and distances are used to understand movement.
+
+### LOCAL PROCESSING
+
+Camera processing happens locally in the browser.
+
+### INTERACTIVE UI
+
+React and Framer Motion power the interface.
+
+Show a visual pipeline:
+
+CAMERA
+
+↓
+
+POSE LANDMARKS
+
+↓
+
+GEOMETRY
+
+↓
+
+POSE CLASSIFICATION
+
+↓
+
+SCORE
+
+↓
+
+FEEDBACK
+
+---
+
+# PRIVACY
+
+Create a visible privacy message:
+
+**YOUR CAMERA STAYS WITH YOU.**
+
+Explain:
+
+* Camera access is only used while the feature is active.
+* V1 processes video locally in the browser.
+* No webcam footage is uploaded.
+* Users can disable the camera at any time.
+
+Do not make unsupported claims about privacy outside the actual implementation.
+
+---
+
+# RESPONSIVE DESIGN
+
+Support:
+
+* Desktop
+* Laptop
+* Tablet
+* Mobile
+
+The main camera studio should prioritize desktop/laptop because webcam tracking is the primary experience.
+
+On mobile, use the device's front camera when supported.
+
+Make controls touch-friendly.
+
+---
+
+# ERROR HANDLING
+
+Handle:
+
+Camera unavailable
+
+Camera permission denied
+
+No body detected
+
+Poor lighting
+
+Person too far away
+
+Person partially outside frame
+
+MediaPipe loading failure
+
+Browser incompatibility
+
+Show useful messages.
+
+Examples:
+
+**NO BODY DETECTED**
+
+Step into the camera frame.
+
+**LOW CONFIDENCE**
+
+Move into better lighting.
+
+**STEP BACK**
+
+Your full body should be visible.
+
+---
+
+# CALIBRATION
+
+Before starting Flex Mode, create a short calibration sequence.
+
+Show:
+
+**CALIBRATION**
+
+Stand approximately 2–3 meters from the camera.
+
+Keep your full upper body visible.
+
+Then:
+
+3
+
+2
+
+1
+
+**TRACKING READY**
+
+Use the detected body proportions to normalize pose calculations.
+
+---
+
+# CAMERA QUALITY INDICATOR
+
+Show:
+
+**CAMERA STATUS**
+
+● GOOD
+
+or:
+
+● LOW LIGHT
+
+or:
+
+● BODY PARTIALLY OUT OF FRAME
+
+Base these on actual available signals where possible.
+
+---
+
+# ACCESSIBILITY
+
+Implement:
+
+* Keyboard navigation
+* Focus states
+* ARIA labels
+* Reduced motion support
+* Clear text
+* High contrast
+
+Respect:
+
+`prefers-reduced-motion`
+
+---
+
+# PERFORMANCE REQUIREMENTS
+
+This is a real-time computer vision application.
+
+Prioritize performance.
+
+Use:
+
+* requestAnimationFrame
+* React refs
+* Canvas rendering
+* throttled UI updates
+* efficient landmark calculations
+* minimal state updates
+* cleanup of webcam tracks
+* cleanup of animation frames
+* cleanup of MediaPipe resources
+
+When leaving the camera page:
+
+STOP the webcam tracks.
+
+Do not leave the camera running in the background.
+
+---
+
+# SECURITY / PRIVACY
+
+Do not send webcam frames to any external server.
+
+Do not store webcam footage.
+
+Do not create unnecessary backend APIs.
+
+Keep all computer-vision processing local.
+
+---
+
+# PROJECT STRUCTURE
+
+Organize the code cleanly.
+
+Suggested structure:
+
+src/
+
+components/
+
+CameraView.jsx
+
+PoseCanvas.jsx
+
+TrackingHUD.jsx
+
+PoseScore.jsx
+
+PoseSelector.jsx
+
+Countdown.jsx
+
+GestureIndicator.jsx
+
+ModeSelector.jsx
+
+FeedbackMessage.jsx
+
+pages/
+
+Home.jsx
+
+Studio.jsx
+
+FlexMode.jsx
+
+PoseMirror.jsx
+
+TrainMode.jsx
+
+GameMode.jsx
+
+GestureMode.jsx
+
+About.jsx
+
+hooks/
+
+useCamera.js
+
+usePoseTracking.js
+
+useHandTracking.js
+
+usePoseDetection.js
+
+useGameState.js
+
+utils/
+
+poseMath.js
+
+poseDetection.js
+
+poseSimilarity.js
+
+poseTargets.js
+
+exerciseDetection.js
+
+gestureDetection.js
+
+storage.js
+
+---
+
+# IMPORTANT CODE QUALITY REQUIREMENTS
+
+Use reusable components.
+
+Do not put the entire application inside one giant component.
+
+Separate:
+
+* camera logic
+* MediaPipe logic
+* pose calculations
+* UI
+* game logic
+* storage
+
+Use clear naming.
+
+Add comments to complicated pose mathematics.
+
+Avoid unnecessary dependencies.
+
+---
+
+# DEVELOPMENT ORDER
+
+Do NOT attempt to build everything simultaneously.
+
+Build in this exact order:
+
+## STEP 1
+
+Create the React/Vite application and futuristic UI.
+
+## STEP 2
+
+Implement webcam access.
+
+## STEP 3
+
+Implement MediaPipe Pose Landmarker.
+
+## STEP 4
+
+Draw live body skeleton over the webcam.
+
+## STEP 5
+
+Create pose mathematics utilities.
+
+## STEP 6
+
+Implement Flex Mode.
+
+## STEP 7
+
+Implement AI Pose Mirror.
+
+## STEP 8
+
+Implement pose similarity scoring.
+
+## STEP 9
+
+Implement pose feedback.
+
+## STEP 10
+
+Implement hold challenge.
+
+## STEP 11
+
+Implement Train Mode.
+
+## STEP 12
+
+Implement Game Mode.
+
+## STEP 13
+
+Implement Hand Gesture Control.
+
+## STEP 14
+
+Add session statistics.
+
+## STEP 15
+
+Polish animations, responsive layout and accessibility.
+
+After each major stage, test the application and fix errors before moving to the next stage.
+
+---
+
+# CRITICAL RULE
+
+Do not fake the computer vision.
+
+The application must actually:
+
+* Request webcam permission
+* Read the webcam stream
+* Detect MediaPipe landmarks
+* Draw the real skeleton
+* Calculate real joint angles
+* Detect poses from real landmark data
+* Calculate real pose similarity
+* Give feedback based on actual body position
+* Count actual repetitions
+
+Do not use random numbers for scores.
+
+Do not simulate tracking with prerecorded data.
+
+Do not create placeholder detection logic that pretends to work.
+
+If a feature cannot be reliably implemented, clearly isolate it and explain what remains rather than pretending it works.
+
+---
+
+# FINAL EXPERIENCE
+
+When everything is working, the user should be able to:
+
+1. Open FLEXVISION AI.
+2. Click ENTER THE CAMERA.
+3. Allow camera access.
+4. See their live video.
+5. See their body skeleton tracked in real time.
+6. Enter Flex Mode.
+7. Perform a double bicep pose.
+8. See the application recognize the pose.
+9. Receive a real-time Flex Score.
+10. Enter AI Pose Mirror.
+11. Select Front Double Bicep.
+12. See the ghost target pose.
+13. Move their body to match it.
+14. Watch the similarity percentage increase.
+15. Receive:
+
+**PERFECT MATCH 🔥**
+
+16. Hold the pose for 3 seconds.
+17. Receive XP.
+18. Try Game Mode.
+19. Control parts of the interface using hand gestures.
+
+The final result should feel like a **real computer-vision product and an impressive portfolio project**, not a simple webcam demo.
+
+Start implementing now, beginning with the webcam + MediaPipe body tracking foundation. Test that core functionality before building the higher-level modes.

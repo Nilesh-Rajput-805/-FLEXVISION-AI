@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "FLEXVISION AI"
+description = "A browser-based computer-vision fitness experience that tracks body pose locally, overlays a live skeleton, recognizes flex poses, and lets users match target poses for score and XP."
+version = "1.0.0"
+id = "artifacts/flexvision-ai"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19365
+
+[services.development]
+run = "pnpm --filter @workspace/flexvision-ai run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/flexvision-ai", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/flexvision-ai/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19365"
+BASE_PATH = "/"
