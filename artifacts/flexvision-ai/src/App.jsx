@@ -8,6 +8,7 @@ import Home from './pages/Home';
 import Studio from './pages/Studio';
 import FlexMode from './pages/FlexMode';
 import PoseMirror from './pages/PoseMirror';
+import LiveMode from './pages/LiveMode';
 import { InfoMode, About } from './pages/InfoPage';
 import NotFound from './pages/not-found';
 
@@ -25,8 +26,8 @@ function Router() {
       <Route path="/studio" component={Studio} />
       <Route path="/flex" component={FlexMode} />
       <Route path="/mirror" component={PoseMirror} />
-      <Route path="/train"><InfoMode kind="train" /></Route>
-      <Route path="/game"><InfoMode kind="game" /></Route>
+      <Route path="/train"><LiveMode mode="train" /></Route>
+      <Route path="/game"><LiveMode mode="game" /></Route>
       <Route path="/gestures"><InfoMode kind="gestures" /></Route>
       <Route path="/about" component={About} />
       <Route component={NotFound} />

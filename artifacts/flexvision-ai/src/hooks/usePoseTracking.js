@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
+import { FilesetResolver, PoseLandmarker } from '@mediapipe/tasks-vision';
 import { SKELETON_CONNECTIONS } from '../utils/poseTargets';
 
-const WASM_URL = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.22/wasm';
+const WASM_URL = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.0.1/wasm';
 const MODEL_URL = 'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task';
 
 function renderCanvas(canvas, video, landmarks, target) {
@@ -61,10 +62,8 @@ export function usePoseTracking(videoRef, { enabled = true, target = null, onFra
       if (!enabled) { setState((value) => ({ ...value, status: 'idle' })); return; }
       setState((value) => ({ ...value, status: 'loading', error: '' }));
       try {
-        const moduleUrl = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.22/+esm';
-        const vision = await import(/* @vite-ignore */ moduleUrl);
+        const resolver = await FilesetResolver.forVisionTasks(WASM_URL);
         if (cancelled) return;
-        const resolver = await vision.FilesetResolver.forVisionTasks(WASM_URL);
         const options = {
           runningMode: 'VIDEO',
           numPoses: 1,
@@ -74,9 +73,9 @@ export function usePoseTracking(videoRef, { enabled = true, target = null, onFra
         };
         let marker;
         try {
-          marker = await vision.PoseLandmarker.createFromOptions(resolver, { ...options, baseOptions: { modelAssetPath: MODEL_URL, delegate: 'GPU' } });
+          marker = await PoseLandmarker.createFromOptions(resolver, { ...options, baseOptions: { modelAssetPath: MODEL_URL, delegate: 'GPU' } });
         } catch {
-          marker = await vision.PoseLandmarker.createFromOptions(resolver, { ...options, baseOptions: { modelAssetPath: MODEL_URL, delegate: 'CPU' } });
+          marker = await PoseLandmarker.createFromOptions(resolver, { ...options, baseOptions: { modelAssetPath: MODEL_URL, delegate: 'CPU' } });
         }
         if (cancelled) { marker.close(); return; }
         landmarkerRef.current = marker;
@@ -109,7 +108,8 @@ export function usePoseTracking(videoRef, { enabled = true, target = null, onFra
         };
         frameRef.current = requestAnimationFrame(loop);
       } catch (error) {
-        if (!cancelled) setState((value) => ({ ...value, status: 'error', error: 'Pose AI could not load in this browser. The live camera stays local, but no skeleton or score is shown.' }));
+        console.error('FLEXVISION Pose Landmarker initialization failed', error);
+        if (!cancelled) setState((value) => ({ ...value, status: 'error', error: 'Pose AI could not initialize. Check your connection and reload the studio; your camera remains local and no frames are uploaded.' }));
       }
     }
     load();

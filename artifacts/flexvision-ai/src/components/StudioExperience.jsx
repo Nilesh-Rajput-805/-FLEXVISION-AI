@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'wouter';
-import { ArrowLeft, Camera, LockKeyhole, RotateCcw, ShieldCheck, Sparkles } from 'lucide-react';
+import { ArrowLeft, Camera, Clock3, LockKeyhole, RotateCcw, ShieldCheck, Sparkles, Trophy } from 'lucide-react';
 import { useCamera } from '../hooks/useCamera';
 import { usePoseTracking } from '../hooks/usePoseTracking';
 import { useSessionStats } from '../hooks/useSessionStats';
@@ -17,15 +17,20 @@ export function StudioExperience({ initialMode = 'flex' }) {
   const [locked, setLocked] = useState(false);
   const [celebration, setCelebration] = useState('');
   const [mirrorScore, setMirrorScore] = useState(0);
+  const [repCount, setRepCount] = useState(0);
+  const [challengeScore, setChallengeScore] = useState(0);
+  const [challengeSeconds, setChallengeSeconds] = useState(30);
+  const [challengeActive, setChallengeActive] = useState(initialMode === 'game');
   const lockStartRef = useRef(0);
   const lockCooldownRef = useRef(0);
+  const repCooldownRef = useRef(0);
   const sessionStartedRef = useRef(false);
   const { stats, addXp, update } = useSessionStats();
   const target = mode === 'mirror' ? POSE_TARGETS[targetKey].landmarks : null;
   const tracking = usePoseTracking(camera.videoRef, { enabled: camera.status === 'active', target });
   const pose = useMemo(() => detectPose(tracking.landmarks), [tracking.landmarks]);
   const score = mode === 'mirror' ? mirrorScore : pose.score;
-  const feedback = mode === 'mirror' ? poseFeedback(tracking.landmarks, target, mirrorScore) : tracking.status === 'tracking' ? (pose.name === 'NO BODY' ? 'Step into frame. Keep your upper body visible.' : pose.score >= 62 ? 'Pose geometry is reading clearly. Hold your shape.' : 'Try lifting your elbows and facing the camera.') : 'Enable camera access to begin local tracking.';
+  const feedback = mode === 'mirror' ? poseFeedback(tracking.landmarks, target, mirrorScore) : tracking.status === 'tracking' ? (pose.name === 'NO BODY' ? 'Step into frame. Keep your upper body visible.' : pose.score >= 62 ? mode === 'game' ? 'Target detected. Hold the pose to score.' : 'Pose lock detected. Reset, then repeat.' : 'Try lifting your elbows and facing the camera.') : 'Enable camera access to begin local tracking.';
 
   useEffect(() => {
     if (mode !== 'mirror' || !tracking.landmarks) { setMirrorScore(0); return; }
@@ -45,6 +50,37 @@ export function StudioExperience({ initialMode = 'flex' }) {
     }
   }, [tracking.landmarks, pose, mode, addXp]);
 
+  useEffect(() => {
+    if (mode !== 'train' || !tracking.landmarks || pose.score < 62) return;
+    const now = performance.now();
+    if (now - repCooldownRef.current > 2200) {
+      repCooldownRef.current = now;
+      setRepCount((value) => value + 1);
+      addXp(25, pose.score);
+      setCelebration(`REP / ${pose.name}`);
+      window.setTimeout(() => setCelebration(''), 1200);
+    }
+  }, [mode, tracking.landmarks, pose, addXp]);
+
+  useEffect(() => {
+    if (mode !== 'game' || !challengeActive) return undefined;
+    const timer = window.setInterval(() => setChallengeSeconds((value) => {
+      if (value <= 1) {
+        window.clearInterval(timer);
+        setChallengeActive(false);
+        return 0;
+      }
+      return value - 1;
+    }), 1000);
+    return () => window.clearInterval(timer);
+  }, [mode, challengeActive]);
+
+  useEffect(() => {
+    if (mode === 'game' && challengeActive && tracking.landmarks && pose.score >= 62) {
+      setChallengeScore((value) => Math.max(value, pose.score));
+    }
+  }, [mode, challengeActive, tracking.landmarks, pose.score]);
+
   useEffect(() => update({ selectedMode: mode }), [mode, update]);
   useEffect(() => {
     if (camera.status === 'active' && !sessionStartedRef.current) {
@@ -54,7 +90,7 @@ export function StudioExperience({ initialMode = 'flex' }) {
     if (camera.status !== 'active') sessionStartedRef.current = false;
   }, [camera.status, stats.sessionCount, update]);
 
-  if (camera.status !== 'active') return <PermissionGate camera={camera} error={camera.error} />;
+  if (camera.status !== 'active') return <PermissionGate camera={camera} error={camera.error} mode={mode} />;
 
   return <div className="mx-auto max-w-[1440px] px-5 pb-16 pt-8 sm:px-8 lg:px-12">
     <div className="mb-7 flex flex-col justify-between gap-5 md:flex-row md:items-end">
